@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-insert-initial-assets
+      author: apetrov
+      changes:
+        - insert:
+            tableName: assets
+            columns:
+              - column:
+                  name: ticker
+                  value: SBER
+              - column:
+                  name: name
+                  value: Сбербанк
+        - insert:
+            tableName: assets
+            columns:
+              - column:
+                  name: ticker
+                  value: GAZP
+              - column:
+                  name: name
+                  value: Газпром
