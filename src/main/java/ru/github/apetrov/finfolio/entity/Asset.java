@@ -1,9 +1,6 @@
 package ru.github.apetrov.finfolio.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -11,19 +8,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "assets")
 public class Asset {
-
-    @Id
-    @Column(name = "ticker", length = 20)
-    private String ticker;
-
-    @Column(name = "name", nullable = false)
-    private String name;
-
-    @Column(name = "current_price", precision = 19, scale = 4)
-    private BigDecimal currentPrice;
-
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
 
     public Asset() {
     }
@@ -35,15 +19,70 @@ public class Asset {
         this.updatedAt = updatedAt;
     }
 
-    public String getTicker() { return ticker; }
-    public void setTicker(String ticker) { this.ticker = ticker; }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    /*
+    биржевой код бумаги
+    */
+    @Column(name = "ticker", length = 20, nullable = false, unique = true)
+    private String ticker;
 
-    public BigDecimal getCurrentPrice() { return currentPrice; }
-    public void setCurrentPrice(BigDecimal currentPrice) { this.currentPrice = currentPrice; }
+    /*
+    полное название компании
+    */
+    @Column(name = "name", nullable = false)
+    private String name;
 
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    /*
+    последняя известная цена акции с Мосбиржи
+    */
+    @Column(name = "current_price", precision = 19, scale = 4)
+    private BigDecimal currentPrice;
+
+    /*
+    время последнего обновления цены
+    */
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTicker() {
+        return ticker;
+    }
+    public void setTicker(String ticker) {
+        this.ticker = ticker;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public BigDecimal getCurrentPrice() {
+        return currentPrice;
+    }
+
+    public void setCurrentPrice(BigDecimal currentPrice) {
+        this.currentPrice = currentPrice;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 }
